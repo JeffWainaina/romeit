@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #faf6f0;
+  --color-cream-dark: #f1eadf;
+  --color-sand: #e9ddcb;
+  --color-ink: #2b241d;
+  --color-ink-soft: #6b6155;
+  --color-amber-brand: #ffc671;
+  --color-amber-deep: #e8a33d;
+  --color-clay: #c96f4a;
+  --color-sage: #7a8b6f;
+  --color-night: #201b16;
+
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+  font-variation-settings: "SOFT" 60, "WONK" 0;
+  letter-spacing: -0.015em;
+}
+
+/* horizontal scroll rows */
+.scroll-row {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-snap-type: x mandatory;
+}
+.scroll-row::-webkit-scrollbar {
+  display: none;
+}
+.scroll-row > * {
+  scroll-snap-align: start;
+}
+
+/* infinite ticker */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-ticker {
+  animation: ticker 40s linear infinite;
+}
+.animate-ticker-slow {
+  animation: ticker 55s linear infinite;
+}
+.animate-ticker-reverse {
+  animation: ticker 48s linear infinite reverse;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fadeUp 0.45s ease both;
+}
+.animate-fade-up-delay {
+  animation: fadeUp 0.45s ease 0.15s both;
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.animate-pop-in {
+  animation: popIn 0.35s ease both;
+}
